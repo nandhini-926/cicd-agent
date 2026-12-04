@@ -1,0 +1,138 @@
+{
+  "project_id": "saffron_nest",
+  "name": "saffron-nest",
+  "source": "github",
+  "origin": "https://github.com/nandhini-926/saffron-nest",
+  "branch": "main",
+  "credentials_ref": null,
+  "default_branch": "main",
+  "mirror": "C:\\Users\\Nandhini BusiReddy\\Downloads\\cicd-agent (2)\\cicd-agent\\.cicd_data\\repos\\saffron_nest.git",
+  "config_ref": "C:\\Users\\Nandhini BusiReddy\\Downloads\\cicd-agent (2)\\cicd-agent\\.cicd_data\\configs\\saffron_nest.json",
+  "created_at": "2026-12-02T09:00:33.674020+00:00",
+  "import_ms": 5766,
+  "commit": "f3b4dd733587c2b981fbc1b0f2ec952f615d2c50",
+  "version": "f3b4dd7",
+  "commit_author": "Nandhini Reddy",
+  "commit_message": "Added POS, QR ordering, voice features and updated UI",
+  "commit_date": "2026-08-18T11:18:59+05:30",
+  "analysis": {
+    "files": 47,
+    "categories": {
+      "Source code": 39,
+      "Configuration": 3,
+      "Docs": 1,
+      "Styles": 1
+    },
+    "languages": {
+      "TypeScript": 37,
+      "JavaScript": 2
+    },
+    "stack": {
+      "language": "node",
+      "framework": "next",
+      "runtime_version": "22",
+      "package_manager": "npm",
+      "port": 3000,
+      "build_cmd": "npm run build",
+      "start_cmd": "npm run start",
+      "lint_cmd": "npm run lint",
+      "test_cmd": null,
+      "install_cmd": "npm ci",
+      "sandbox_image": "node:22-slim",
+      "entry": null,
+      "env_vars": [
+        "ADMIN_PIN",
+        "GROQ_API_KEY",
+        "MYSQL_DATABASE",
+        "MYSQL_HOST",
+        "MYSQL_PASSWORD",
+        "MYSQL_PORT",
+        "MYSQL_USER",
+        "OPENAI_API_KEY",
+        "SARVAM_API_KEY"
+      ]
+    },
+    "signals": [
+      {
+        "label": "Dockerfile already in repo",
+        "on": false,
+        "kind": "info"
+      },
+      {
+        "label": "Lockfile present",
+        "on": true,
+        "kind": "good"
+      },
+      {
+        "label": "Unit tests found",
+        "on": false,
+        "kind": "good"
+      },
+      {
+        "label": "Test script defined",
+        "on": false,
+        "kind": "good"
+      },
+      {
+        "label": "Lint script defined",
+        "on": true,
+        "kind": "good"
+      },
+      {
+        "label": "Existing CI (.github/workflows)",
+        "on": false,
+        "kind": "info"
+      },
+      {
+        "label": "Security + test reports",
+        "on": false,
+        "kind": "good"
+      },
+      {
+        "label": "9 environment variables",
+        "on": true,
+        "kind": "warn"
+      },
+      {
+        "label": ".env file committed",
+        "on": false,
+        "kind": "bad"
+      },
+      {
+        "label": "Very large files",
+        "on": false,
+        "kind": "warn"
+      }
+    ],
+    "components": [
+      {
+        "id": "users",
+        "label": "Users / Clients",
+        "sub": "browsers \u00b7 API consumers"
+      },
+      {
+        "id": "frontend",
+        "label": "React frontend",
+        "sub": "UI \u00b7 client-side"
+      },
+      {
+        "id": "backend",
+        "label": "Next backend",
+        "sub": "0 endpoints detected \u00b7 port 3000"
+      },
+      {
+        "id": "db",
+        "label": "MySQL",
+        "sub": "data store"
+      }
+    ],
+    "endpoints": 0,
+    "databases": [
+      "MySQL"
+    ],
+    "auth": [],
+    "external": [],
+    "deployable": true
+  },
+  "refreshed_at": "2026-12-02T09:12:04.845626+00:00"
+}

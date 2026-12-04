@@ -1,0 +1,78 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	validate_task(validate_task)
+	pull_code(pull_code)
+	load_config(load_config)
+	detect_stack(detect_stack)
+	generate_files(generate_files)
+	run_ci(run_ci)
+	diagnose(diagnose)
+	apply_fix(apply_fix)
+	push_files(push_files)
+	approve_provision(approve_provision)
+	provision(provision)
+	build_push_image(build_push_image)
+	deploy_staging(deploy_staging)
+	check_staging(check_staging)
+	rollback_staging(rollback_staging)
+	approve_production(approve_production)
+	deploy_production(deploy_production)
+	check_production(check_production)
+	rollback_production(rollback_production)
+	ask_production_failure(ask_production_failure)
+	succeed(succeed)
+	fail(fail)
+	done(done)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> validate_task;
+	apply_fix --> run_ci;
+	approve_production -.-> deploy_production;
+	approve_production -.-> fail;
+	approve_provision -.-> fail;
+	approve_provision -.-> provision;
+	ask_production_failure --> fail;
+	build_push_image -.-> deploy_staging;
+	build_push_image -.-> fail;
+	check_production -.-> ask_production_failure;
+	check_production -.-> fail;
+	check_production -.-> rollback_production;
+	check_production -.-> succeed;
+	check_staging -.-> approve_production;
+	check_staging -.-> fail;
+	check_staging -.-> rollback_staging;
+	check_staging -.-> succeed;
+	deploy_production -.-> check_production;
+	deploy_production -.-> fail;
+	deploy_staging -.-> check_staging;
+	deploy_staging -.-> fail;
+	detect_stack -.-> fail;
+	detect_stack -.-> generate_files;
+	diagnose -.-> apply_fix;
+	diagnose -.-> fail;
+	generate_files -.-> fail;
+	generate_files -.-> run_ci;
+	load_config -.-> detect_stack;
+	load_config -.-> fail;
+	provision -.-> build_push_image;
+	provision -.-> fail;
+	pull_code -.-> fail;
+	pull_code -.-> load_config;
+	push_files -.-> approve_provision;
+	push_files -.-> fail;
+	rollback_production --> fail;
+	rollback_staging --> fail;
+	run_ci -.-> diagnose;
+	run_ci -.-> push_files;
+	succeed --> done;
+	validate_task -.-> fail;
+	validate_task -.-> pull_code;
+	done --> __end__;
+	fail --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

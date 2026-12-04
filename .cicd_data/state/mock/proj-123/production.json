@@ -1,0 +1,11 @@
+{
+  "revisions": [
+    {
+      "revision": "proj-123-production--r1",
+      "image": "production.mock-registry/proj-123:v1-79f6451",
+      "url": "https://proj-123-production.mock.local",
+      "deployed_at": "2026-12-02T08:34:00.371764+00:00",
+      "version": "v1"
+    }
+  ]
+}

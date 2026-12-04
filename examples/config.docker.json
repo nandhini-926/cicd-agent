@@ -1,0 +1,30 @@
+{
+  "project_id": "proj_123",
+  "hosting": {
+    "provider": "docker",
+    "health_path": "/health",
+    "smoke_paths": [
+      "/",
+      "/hello"
+    ]
+  },
+  "ci": {
+    "lint": true,
+    "unit_tests": true,
+    "security_scan_check": true,
+    "min_coverage": 60,
+    "block_on": "high"
+  },
+  "cd": {
+    "auto_deploy": true,
+    "strategy": "revision_based",
+    "auto_rollback": true
+  },
+  "approvals": [
+    "before_provision",
+    "before_production_deploy"
+  ],
+  "notifications": "milestones",
+  "max_build_retries": 3,
+  "approval_timeout_s": 600
+}

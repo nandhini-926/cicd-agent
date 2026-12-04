@@ -1,0 +1,457 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CI/CD Agent - how one task usually flows (the agent adapts it)",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "cicd-agent-flow.html",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Orchestrator / client"
+        },
+        "backend": {
+          "label": "Agent step"
+        },
+        "security": {
+          "label": "Check or approval gate"
+        },
+        "cloud": {
+          "label": "Hosting provider"
+        },
+        "messagebus": {
+          "label": "Retry / rollback"
+        },
+        "external": {
+          "label": "Stop + report"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "orch",
+      "label": "Orchestrator + client"
+    },
+    {
+      "id": "agent",
+      "label": "CI/CD agent (sandbox)"
+    },
+    {
+      "id": "host",
+      "label": "Hosting (client's choice)"
+    },
+    {
+      "id": "stop",
+      "label": "Stop, retry + rollback",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "p_task",
+      "label": "Task",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "p_prep",
+      "label": "Prepare",
+      "fromCol": 1,
+      "toCol": 1
+    },
+    {
+      "id": "p_ci",
+      "label": "CI",
+      "fromCol": 2,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "p_prov",
+      "label": "Provision",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "p_stage",
+      "label": "Staging",
+      "fromCol": 4,
+      "toCol": 4
+    },
+    {
+      "id": "p_prod",
+      "label": "Production",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "emphasis"
+    }
+  ],
+  "groups": [],
+  "nodes": [
+    {
+      "id": "task",
+      "lane": "orch",
+      "col": 0,
+      "type": "frontend",
+      "label": "Task",
+      "sublabel": "project, version, config, repo",
+      "explanation": "The Orchestrator posts project_id, version, config_ref and the local repo path to POST /tasks."
+    },
+    {
+      "id": "validate",
+      "lane": "agent",
+      "col": 1,
+      "type": "security",
+      "label": "1 Inspect task",
+      "sublabel": "settings + earlier runs",
+      "yOffset": -120
+    },
+    {
+      "id": "pull",
+      "lane": "agent",
+      "col": 1,
+      "type": "backend",
+      "label": "2 Get code",
+      "sublabel": "pin the exact commit",
+      "yOffset": -40
+    },
+    {
+      "id": "config",
+      "lane": "agent",
+      "col": 1,
+      "type": "backend",
+      "label": "3 Understand code",
+      "sublabel": "stack, secrets, findings",
+      "yOffset": 40
+    },
+    {
+      "id": "files",
+      "lane": "agent",
+      "col": 1,
+      "type": "backend",
+      "label": "4 Plan + files",
+      "sublabel": "skip what doesn't apply",
+      "yOffset": 120
+    },
+    {
+      "id": "build",
+      "lane": "agent",
+      "col": 2,
+      "type": "backend",
+      "label": "5 Run CI",
+      "sublabel": "build · lint · tests",
+      "yOffset": -96,
+      "tag": "enabled steps only"
+    },
+    {
+      "id": "gate",
+      "lane": "agent",
+      "col": 2,
+      "type": "security",
+      "label": "6 Report check",
+      "sublabel": "client's block rule",
+      "tag": "block_on rule",
+      "yOffset": 0
+    },
+    {
+      "id": "push",
+      "lane": "agent",
+      "col": 2,
+      "type": "backend",
+      "label": "7 Save deploy/",
+      "sublabel": "cicd/<version> branch",
+      "yOffset": 92
+    },
+    {
+      "id": "approve_prov",
+      "lane": "orch",
+      "col": 3,
+      "type": "security",
+      "label": "8 Cost + approval",
+      "sublabel": "storage asked first",
+      "tag": "if configured"
+    },
+    {
+      "id": "provision",
+      "lane": "host",
+      "col": 3,
+      "type": "cloud",
+      "label": "9 Provision",
+      "sublabel": "tagged, within budget",
+      "yOffset": -44
+    },
+    {
+      "id": "image",
+      "lane": "host",
+      "col": 3,
+      "type": "cloud",
+      "label": "10 Image",
+      "sublabel": "built once → staging repo",
+      "yOffset": 44
+    },
+    {
+      "id": "staging",
+      "lane": "host",
+      "col": 4,
+      "type": "cloud",
+      "label": "11 Staging",
+      "sublabel": "deploy the image",
+      "yOffset": -44
+    },
+    {
+      "id": "stage_check",
+      "lane": "host",
+      "col": 4,
+      "type": "security",
+      "label": "12 Health + smoke",
+      "sublabel": "+ soak time",
+      "yOffset": 44
+    },
+    {
+      "id": "signoff",
+      "lane": "orch",
+      "col": 5,
+      "type": "security",
+      "label": "13 Sign-off",
+      "sublabel": "go/no-go + real person",
+      "tag": "client",
+      "yOffset": 36
+    },
+    {
+      "id": "prod",
+      "lane": "host",
+      "col": 5,
+      "type": "cloud",
+      "label": "14 Production",
+      "sublabel": "promote same image",
+      "yOffset": -44
+    },
+    {
+      "id": "prod_check",
+      "lane": "host",
+      "col": 5,
+      "type": "security",
+      "label": "15 Health check",
+      "sublabel": "old version until healthy",
+      "yOffset": 44
+    },
+    {
+      "id": "result",
+      "lane": "orch",
+      "col": 5,
+      "type": "frontend",
+      "label": "16 Report",
+      "sublabel": "PDF + result",
+      "yOffset": -44
+    },
+    {
+      "id": "stop_prep",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "Stop: error",
+      "sublabel": "missing input, bad version"
+    },
+    {
+      "id": "diagnose",
+      "lane": "stop",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Diagnose",
+      "sublabel": "fix deploy/ only",
+      "tag": "max 3 retries"
+    },
+    {
+      "id": "stop_ci",
+      "lane": "stop",
+      "col": 3,
+      "type": "external",
+      "label": "Stop: error",
+      "sublabel": "needs Coding Agent"
+    },
+    {
+      "id": "rb_stage",
+      "lane": "stop",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Roll back staging",
+      "sublabel": "then error"
+    },
+    {
+      "id": "rb_prod",
+      "lane": "stop",
+      "col": 5,
+      "type": "messagebus",
+      "label": "Roll back",
+      "sublabel": "previous revision"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "validate",
+      "label": "POST /tasks",
+      "variant": "emphasis"
+    },
+    {
+      "from": "validate",
+      "to": "pull"
+    },
+    {
+      "from": "pull",
+      "to": "config"
+    },
+    {
+      "from": "config",
+      "to": "files"
+    },
+    {
+      "from": "files",
+      "to": "build",
+      "variant": "emphasis",
+      "toSide": "top"
+    },
+    {
+      "from": "build",
+      "to": "gate",
+      "label": "pass"
+    },
+    {
+      "from": "gate",
+      "to": "push",
+      "label": "ok"
+    },
+    {
+      "from": "push",
+      "to": "approve_prov",
+      "variant": "security"
+    },
+    {
+      "from": "approve_prov",
+      "to": "provision",
+      "label": "approve",
+      "variant": "security"
+    },
+    {
+      "from": "provision",
+      "to": "image"
+    },
+    {
+      "from": "image",
+      "to": "staging",
+      "variant": "emphasis",
+      "bias": 0.85
+    },
+    {
+      "from": "staging",
+      "to": "stage_check"
+    },
+    {
+      "from": "stage_check",
+      "to": "signoff",
+      "label": "healthy",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "signoff",
+      "to": "prod",
+      "label": "approve",
+      "variant": "security"
+    },
+    {
+      "from": "prod",
+      "to": "prod_check"
+    },
+    {
+      "from": "prod_check",
+      "to": "result",
+      "label": "healthy",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right",
+      "labelSegment": 1
+    },
+    {
+      "from": "validate",
+      "to": "stop_prep",
+      "label": "fail",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "build",
+      "to": "diagnose",
+      "label": "CI fails",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "diagnose",
+      "to": "build",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "from": "diagnose",
+      "to": "stop_ci",
+      "label": "app bug / limit",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "approve_prov",
+      "to": "stop_ci",
+      "label": "reject / timeout",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "stage_check",
+      "to": "rb_stage",
+      "label": "fail",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "prod_check",
+      "to": "rb_prod",
+      "label": "fail",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Usual path",
+      "items": [
+        "The agent plans each run and skips steps that don't apply",
+        "Every decision is recorded with its reason",
+        "Production always needs a real person's sign-off"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "When something fails",
+      "items": [
+        "CI/CD-file cause: fix deploy/ and retry, never the same failing action more than twice",
+        "App-code cause: stop, the Coding Agent fixes it",
+        "Failed health check: roll back, then report"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Always",
+      "items": [
+        "Talks only to the Orchestrator",
+        "Hard limits are enforced inside the tools",
+        "A PDF report ends every run"
+      ]
+    }
+  ]
+}

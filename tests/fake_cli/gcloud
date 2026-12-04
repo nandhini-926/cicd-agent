@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "gcloud $*" >> ${FAKECLI_DIR}/calls.log
+case "$*" in
+  *"describe"*"value(status.url)"*) echo "https://proj-123-staging-abc-el.a.run.app";;
+  *"repositories describe"*) exit 1;;
+esac
+exit 0

@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "docker $*" >> ${FAKECLI_DIR}/calls.log
+exit 0

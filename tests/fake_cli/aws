@@ -1,0 +1,14 @@
+#!/bin/sh
+echo "aws $*" >> ${FAKECLI_DIR}/calls.log
+case "$*" in
+  "ecr describe-repositories"*) name=$(echo "$*" | sed -n 's/.*--repository-names \([^ ]*\).*/\1/p'); [ -f ${FAKECLI_DIR}/repo ] && echo "{\"repositories\":[{\"repositoryUri\":\"123.dkr.ecr.ap-south-1.amazonaws.com/${name:-proj-123}\"}]}" || exit 254;;
+  "ecr create-repository"*) touch ${FAKECLI_DIR}/repo; echo '{}';;
+  "iam get-role"*) [ -f ${FAKECLI_DIR}/role ] && echo '{"Role":{"Arn":"arn:aws:iam::123:role/cicd-apprunner-ecr-access"}}' || exit 254;;
+  "iam create-role"*) touch ${FAKECLI_DIR}/role; echo '{}';;
+  "apprunner list-services"*) echo '{"ServiceSummaryList":[]}';;
+  "apprunner create-auto-scaling-configuration"*) echo '{"AutoScalingConfiguration":{"AutoScalingConfigurationArn":"arn:asc"}}';;
+  "apprunner create-service"*) echo '{"Service":{"ServiceArn":"arn:svc"}}';;
+  "apprunner describe-service"*) echo '{"Service":{"Status":"RUNNING","ServiceUrl":"abc.ap-south-1.awsapprunner.com"}}';;
+  "ecr get-login-password"*) echo pw;;
+  *) echo '{}';;
+esac

@@ -1,0 +1,11 @@
+{
+  "revisions": [
+    {
+      "revision": "proj-123-staging--r1",
+      "image": "staging.mock-registry/proj-123:v1-79f6451",
+      "url": "https://proj-123-staging.mock.local",
+      "deployed_at": "2026-12-02T08:33:52.189938+00:00",
+      "version": "v1"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+$ cmd /c 'pip install -r requirements.txt'
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+

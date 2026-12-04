@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "az $*" >> ${FAKECLI_DIR}/calls.log
+case "$*" in
+  *"--query properties.configuration.ingress.fqdn"*) echo "proj-123-app.happyhill.centralindia.azurecontainerapps.io";;
+  *" show "*) exit 3;;
+esac
+exit 0

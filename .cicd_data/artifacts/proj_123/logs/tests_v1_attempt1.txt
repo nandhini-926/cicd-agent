@@ -1,0 +1,14 @@
+$ cmd /c 'pip install -r requirements.txt >NUL && pip install -q pytest pytest-cov && python -m pytest -q -p no:cacheprovider --cov=. --cov-report=json:coverage.json'
+...                                                                      [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Coverage JSON written to file coverage.json
+3 passed in 0.16s
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+

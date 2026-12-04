@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/claude/cicd-agent/docs/flow/cicd-agent.workflow.json",
+    "sha256": "56ab0609739568a3e9da8af03cd9edebf8800f837a88a201e0af39b7aa901793",
+    "bytes": 9473
+  },
+  "artifact": {
+    "path": "/home/claude/cicd-agent/docs/flow/cicd-agent-flow.html",
+    "sha256": "da9b8910fbdbff4ad71a73769cacc7889f5c5d57e3a0fe85fdf288da10bd803d",
+    "bytes": 969879
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/claude/cicd-agent/docs/flow/cicd-agent-flow.finalize.json",
+    "summaryReceipt": "/home/claude/cicd-agent/docs/flow/cicd-agent-flow.finalize-summary.json",
+    "browserCheckReceipt": "/home/claude/cicd-agent/docs/flow/cicd-agent-flow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6040,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
